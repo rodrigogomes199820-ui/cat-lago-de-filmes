@@ -1,56 +1,97 @@
-.container {
-  height: 100vh;
+:host {
+  display: block;
+  height: 100%;
 }
 
 .sidebar {
-  width: 240px;
+  height: 100%;
 
   display: flex;
   flex-direction: column;
 
+  padding: 24px 14px 18px;
+  box-sizing: border-box;
+
   background: #141414;
-  color: white;
-
-  padding: 20px;
-
-  border-right: 1px solid rgba(255,255,255,0.05);
+  color: #ffffff;
 }
 
 .title {
-  font-size: 24px;
-  font-weight: bold;
+  margin: 0 10px 34px;
 
-  margin-bottom: 30px;
+  color: #ffffff;
+
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0;
 }
 
 .title span {
+  display: block;
+
   color: #ff4d4d;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
 }
 
 .sidebar button {
   width: 100%;
+  min-height: 44px;
 
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 12px;
 
-  color: white;
+  margin-bottom: 6px;
+  padding: 0 12px;
 
-  margin-bottom: 10px;
-  padding: 12px;
+  color: rgba(255,255,255,0.78);
 
   border-radius: 10px;
 
-  transition: .3s;
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .sidebar button:hover {
-  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  background: rgba(255,255,255,0.07);
+}
+
+.sidebar button.active {
+  color: #ffffff;
+  background: rgba(255,77,77,0.14);
+}
+
+.sidebar button.active mat-icon {
+  color: #ff4d4d;
+}
+
+.sidebar button:active {
+  transform: translateY(1px);
 }
 
 .sidebar mat-icon {
-  color: rgba(255,255,255,0.8);
+  color: rgba(255,255,255,0.64);
+
+  font-size: 21px;
+  width: 21px;
+  height: 21px;
+
+  transition: color 180ms ease;
+}
+
+.sidebar button:hover mat-icon {
+  color: rgba(255,255,255,0.9);
 }
 
 .menu-spacer {
@@ -58,16 +99,17 @@
 }
 
 .account-title {
-  font-size: 12px;
+  display: block;
 
-  color: rgba(255,255,255,0.45);
+  margin: 22px 12px 10px;
 
-  margin: 20px 0 10px;
+  color: rgba(255,255,255,0.42);
 
-  padding-left: 12px;
-
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.4px;
 }
 
 .logout-btn,
@@ -75,13 +117,78 @@
   color: #ff4d4d !important;
 }
 
-.content {
-  height: calc(100vh - 64px);
+.logout-btn:hover {
+  background: rgba(255,77,77,0.1) !important;
+}
 
-  background: #181818;
-  color: white;
+:host ::ng-deep .mat-mdc-button .mdc-button__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
 
-  padding: 24px;
+@media (max-width: 1024px) {
+  .sidebar {
+    align-items: center;
 
-  overflow: auto;
+    padding: 20px 10px 16px;
+  }
+
+  .title {
+    width: 44px;
+
+    margin: 0 0 28px;
+
+    text-align: center;
+
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .title span,
+  .nav-label,
+  .account-title {
+    display: none;
+  }
+
+  .sidebar button {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+
+    justify-content: center;
+
+    margin-bottom: 8px;
+    padding: 0;
+  }
+
+  .sidebar mat-icon {
+    margin: 0;
+  }
+
+  :host ::ng-deep .mat-mdc-button .mdc-button__label {
+    gap: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    padding: 16px 8px 12px;
+  }
+
+  .title {
+    width: 40px;
+
+    margin-bottom: 24px;
+
+    font-size: 16px;
+  }
+
+  .sidebar button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+  }
 }

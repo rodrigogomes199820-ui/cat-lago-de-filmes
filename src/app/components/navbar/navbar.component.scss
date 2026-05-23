@@ -1,134 +1,213 @@
-.navbar {
-  background: #141414;
-  color: white;
-
-  display: flex;
-  align-items: center;
-  gap: 18px;
-
-  padding: 10px 24px;
-
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-
+:host {
+  display: block;
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
-/* empurra conteúdo para direita */
+.navbar {
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 0 24px;
+
+  background: #141414;
+  color: #ffffff;
+
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+
 .spacer {
   flex: 1;
 }
 
-/* SEARCH */
 .search-field {
-  width: 270px;
+  width: min(320px, 42vw);
 
-  background: #232323;
-  border-radius: 14px;
-
-  padding: 2px 14px;
-
+  border-radius: 12px;
   overflow: hidden;
 
-  transition: 0.3s;
+  background: #232323;
+  border: 1px solid rgba(255,255,255,0.08);
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.search-field:hover {
-  background: #2d2d2d;
+.search-field:hover,
+.search-field:focus-within {
+  background: #2a2a2a;
+  border-color: rgba(255,77,77,0.35);
+  box-shadow: 0 0 0 3px rgba(255,77,77,0.08);
 }
 
-/* remove bordas do angular material */
-::ng-deep .mdc-notched-outline {
-  display: none;
-}
-
-/* remove espaço inferior */
-::ng-deep .mat-mdc-form-field-subscript-wrapper {
-  display: none;
-}
-
-/* remove fundo padrão */
-::ng-deep .mat-mdc-text-field-wrapper {
-  background: transparent !important;
-  padding: 0 !important;
-}
-
-/* input */
-::ng-deep .mat-mdc-input-element {
-  color: white !important;
-  font-size: 14px;
-}
-
-/* placeholder */
-::ng-deep .mat-mdc-input-element::placeholder {
-  color: rgba(255,255,255,0.55);
-}
-
-/* ícone busca */
 .search-field mat-icon {
-  color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.64);
 }
 
-/* botão sino */
 button[mat-icon-button] {
-  color: rgba(236, 22, 22, 0.8);
+  color: rgba(255,255,255,0.76);
 
-  transition: 0.3s;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 button[mat-icon-button]:hover {
+  color: #ffffff;
   background: rgba(255,255,255,0.08);
 }
 
-/* PROFILE */
+button[mat-icon-button]:active {
+  transform: scale(0.96);
+}
+
 .profile {
   display: flex;
   align-items: center;
   gap: 10px;
 
-  padding: 6px 10px;
+  min-height: 44px;
+
+  padding: 4px 6px 4px 10px;
 
   border-radius: 12px;
+  border: 1px solid transparent;
 
   cursor: pointer;
 
-  transition: 0.3s;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
 }
 
 .profile:hover {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.08);
 }
 
 .profile-icon {
-  width: 38px;
-  height: 38px;
-
-  border-radius: 50%;
-
-  background: linear-gradient(
-    135deg,
-    #2f2f2f,
-    #1f1f1f
-  );
+  width: 36px;
+  height: 36px;
 
   display: flex;
   align-items: center;
   justify-content: center;
+
+  border-radius: 50%;
+
+  background: #262626;
+  border: 1px solid rgba(255,255,255,0.08);
 }
 
 .profile-icon mat-icon {
-  color: white;
+  color: #ffffff;
+  font-size: 21px;
+  width: 21px;
+  height: 21px;
 }
 
 .profile-name {
+  color: rgba(255,255,255,0.88);
+
   font-size: 14px;
   font-weight: 500;
+  line-height: 1;
 }
 
-/* remove completamente a borda outline */
-::ng-deep .mdc-notched-outline__leading,
-::ng-deep .mdc-notched-outline__notch,
-::ng-deep .mdc-notched-outline__trailing {
-  border: none !important;
+:host ::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .search-field .mat-mdc-text-field-wrapper {
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 14px !important;
+
+  background: transparent !important;
+}
+
+:host ::ng-deep .search-field .mat-mdc-form-field-infix {
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0;
+}
+
+:host ::ng-deep .search-field .mdc-notched-outline,
+:host ::ng-deep .search-field .mdc-notched-outline__leading,
+:host ::ng-deep .search-field .mdc-notched-outline__notch,
+:host ::ng-deep .search-field .mdc-notched-outline__trailing {
+  border: 0 !important;
+}
+
+:host ::ng-deep .search-field .mat-mdc-input-element {
+  color: #ffffff !important;
+  font-size: 14px;
+}
+
+:host ::ng-deep .search-field .mat-mdc-input-element::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    min-height: 56px;
+
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .search-field {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+  .profile {
+    padding: 0;
+  }
+
+  .profile-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .spacer,
+  .profile button[mat-icon-button] {
+    display: none;
+  }
+
+  .search-field {
+    max-width: none;
+  }
+
+  button[mat-icon-button] {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+  }
 }

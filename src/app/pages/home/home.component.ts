@@ -10,6 +10,20 @@ export class HomeComponent implements OnInit {
 
   movies: any[] = [];
 
+  popularMovies: any[] = [];
+
+  topRatedMovies: any[] = [];
+
+  comedyMovies: any[] = [];
+
+  dramaMovies: any[] = [];
+
+  actionMovies: any[] = [];
+
+  scienceMovies: any[] = [];
+
+  animationMovies: any[] = [];
+
   currentIndex = 0;
 
   constructor(
@@ -19,6 +33,18 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
 
     this.getPopularMovies();
+
+    this.getTopRatedMovies();
+
+    this.getComedyMovies();
+
+    this.getDramaMovies();
+
+    this.getActionMovies();
+
+    this.getScienceMovies();
+
+    this.getAnimationMovies();
 
   }
 
@@ -30,9 +56,81 @@ export class HomeComponent implements OnInit {
 
         this.movies = response.results;
 
-        console.log(this.movies);
+        this.popularMovies = response.results;
 
         this.startSlider();
+
+      });
+
+  }
+
+  getTopRatedMovies() {
+
+    this.movieService
+      .getTopRatedMovies()
+      .subscribe((response: any) => {
+
+        this.topRatedMovies = response.results;
+
+      });
+
+  }
+
+  getComedyMovies() {
+
+    this.movieService
+      .getComedyMovies()
+      .subscribe((response: any) => {
+
+        this.comedyMovies = response.results;
+
+      });
+
+  }
+
+  getDramaMovies() {
+
+    this.movieService
+      .getDramaMovies()
+      .subscribe((response: any) => {
+
+        this.dramaMovies = response.results;
+
+      });
+
+  }
+
+  getActionMovies() {
+
+    this.movieService
+      .getActionMovies()
+      .subscribe((response: any) => {
+
+        this.actionMovies = response.results;
+
+      });
+
+  }
+
+  getScienceMovies() {
+
+    this.movieService
+      .getScienceMovies()
+      .subscribe((response: any) => {
+
+        this.scienceMovies = response.results;
+
+      });
+
+  }
+
+  getAnimationMovies() {
+
+    this.movieService
+      .getAnimationMovies()
+      .subscribe((response: any) => {
+
+        this.animationMovies = response.results;
 
       });
 
