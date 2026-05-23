@@ -1,0 +1,51 @@
+<section
+  class="hero"
+  *ngIf="movies.length > 0"
+>
+
+  <!-- imagem -->
+  <img
+    class="hero-bg"
+    [src]="'https://image.tmdb.org/t/p/original' + movies[currentIndex].backdrop_path"
+    alt=""
+  >
+
+  <!-- overlay -->
+  <div class="hero-overlay">
+
+    <div class="hero-content">
+
+      <span class="hero-badge">
+        Em Alta
+      </span>
+
+      <h1>
+        {{ movies[currentIndex].title }}
+      </h1>
+
+      <p>
+        {{ movies[currentIndex].overview }}
+      </p>
+
+      <div class="hero-buttons">
+
+        <button
+          mat-raised-button
+          color="warn"
+        >
+          ▶ Assistir
+        </button>
+
+        <button
+          mat-stroked-button
+        >
+          Mais informações
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

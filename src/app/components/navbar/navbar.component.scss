@@ -1,0 +1,134 @@
+.navbar {
+  background: #141414;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 10px 24px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* empurra conteúdo para direita */
+.spacer {
+  flex: 1;
+}
+
+/* SEARCH */
+.search-field {
+  width: 270px;
+
+  background: #232323;
+  border-radius: 14px;
+
+  padding: 2px 14px;
+
+  overflow: hidden;
+
+  transition: 0.3s;
+}
+
+.search-field:hover {
+  background: #2d2d2d;
+}
+
+/* remove bordas do angular material */
+::ng-deep .mdc-notched-outline {
+  display: none;
+}
+
+/* remove espaço inferior */
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+/* remove fundo padrão */
+::ng-deep .mat-mdc-text-field-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* input */
+::ng-deep .mat-mdc-input-element {
+  color: white !important;
+  font-size: 14px;
+}
+
+/* placeholder */
+::ng-deep .mat-mdc-input-element::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+/* ícone busca */
+.search-field mat-icon {
+  color: rgba(255,255,255,0.7);
+}
+
+/* botão sino */
+button[mat-icon-button] {
+  color: rgba(236, 22, 22, 0.8);
+
+  transition: 0.3s;
+}
+
+button[mat-icon-button]:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* PROFILE */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 6px 10px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.profile:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.profile-icon {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #2f2f2f,
+    #1f1f1f
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-icon mat-icon {
+  color: white;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* remove completamente a borda outline */
+::ng-deep .mdc-notched-outline__leading,
+::ng-deep .mdc-notched-outline__notch,
+::ng-deep .mdc-notched-outline__trailing {
+  border: none !important;
+}
