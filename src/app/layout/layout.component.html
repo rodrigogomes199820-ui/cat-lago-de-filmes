@@ -1,14 +1,25 @@
 <mat-sidenav-container class="layout">
 
   <mat-sidenav
-    mode="side"
-    opened
+    #drawer
+    [mode]="isMobile ? 'over' : 'side'"
+    [opened]="!isMobile"
     class="sidebar-panel"
+    (click)="closeSidebar(drawer)"
   >
     <app-sidebar></app-sidebar>
   </mat-sidenav>
 
   <mat-sidenav-content class="content">
+
+    <button
+      mat-icon-button
+      class="menu-toggle"
+      aria-label="Abrir menu"
+      (click)="drawer.open()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
 
     <app-navbar></app-navbar>
 

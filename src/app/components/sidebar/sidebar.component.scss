@@ -127,68 +127,20 @@
   gap: 12px;
 }
 
-@media (max-width: 1024px) {
-  .sidebar {
-    align-items: center;
-
-    padding: 20px 10px 16px;
-  }
-
-  .title {
-    width: 44px;
-
-    margin: 0 0 28px;
-
-    text-align: center;
-
-    font-size: 18px;
-    line-height: 1;
-  }
-
-  .title span,
-  .nav-label,
-  .account-title {
-    display: none;
-  }
-
-  .sidebar button {
-    width: 48px;
-    min-width: 48px;
-    height: 48px;
-
-    justify-content: center;
-
-    margin-bottom: 8px;
-    padding: 0;
-  }
-
-  .sidebar mat-icon {
-    margin: 0;
-  }
-
-  :host ::ng-deep .mat-mdc-button .mdc-button__label {
-    gap: 0;
-  }
-}
-
 @media (max-width: 640px) {
   .sidebar {
-    padding: 16px 8px 12px;
+    padding: 22px 14px 16px;
   }
 
   .title {
-    width: 40px;
+    margin-bottom: 30px;
 
-    margin-bottom: 24px;
-
-    font-size: 16px;
+    font-size: 21px;
   }
 
   .sidebar button {
-    width: 44px;
-    min-width: 44px;
     height: 44px;
 
-    border-radius: 12px;
+    border-radius: 10px;
   }
 }

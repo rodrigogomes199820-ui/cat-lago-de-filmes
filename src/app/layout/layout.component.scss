@@ -14,12 +14,27 @@
 }
 
 .content {
+  position: relative;
+
   height: 100%;
 
   background: #181818;
   color: white;
 
   overflow: hidden;
+}
+
+.menu-toggle {
+  display: none;
+
+  position: fixed;
+  top: 9px;
+  left: 10px;
+  z-index: 1200;
+
+  color: #ffffff;
+  background: rgba(20,20,20,0.92);
+  border: 1px solid rgba(255,255,255,0.08);
 }
 
 .page-content {
@@ -33,17 +48,23 @@
 
 @media (max-width: 1024px) {
   .sidebar-panel {
-    width: 84px;
+    width: 280px;
   }
 
   .page-content {
     padding: 20px;
   }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 640px) {
   .sidebar-panel {
-    width: 68px;
+    width: min(280px, 86vw);
   }
 
   .page-content {

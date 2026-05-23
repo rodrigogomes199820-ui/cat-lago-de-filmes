@@ -162,12 +162,18 @@ button[mat-icon-button]:active {
   color: rgba(255,255,255,0.5);
 }
 
+@media (max-width: 1024px) {
+  .navbar {
+    padding-left: 66px;
+  }
+}
+
 @media (max-width: 720px) {
   .navbar {
     min-height: 56px;
 
     gap: 10px;
-    padding: 0 14px;
+    padding: 0 14px 0 62px;
   }
 
   .search-field {
@@ -193,7 +199,7 @@ button[mat-icon-button]:active {
 @media (max-width: 480px) {
   .navbar {
     gap: 6px;
-    padding: 0 10px;
+    padding: 0 10px 0 58px;
   }
 
   .spacer,
