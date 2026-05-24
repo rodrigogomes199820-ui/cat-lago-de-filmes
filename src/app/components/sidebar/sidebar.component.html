@@ -6,7 +6,7 @@
 
   <button
     mat-button
-    routerLink="/"
+    routerLink="/app"
     routerLinkActive="active"
     [routerLinkActiveOptions]="{ exact: true }"
   >
@@ -16,7 +16,7 @@
 
   <button
     mat-button
-    routerLink="/movies"
+    routerLink="/app/movies"
     routerLinkActive="active"
   >
     <mat-icon>movie</mat-icon>
@@ -25,7 +25,7 @@
 
   <button
     mat-button
-    routerLink="/series"
+    routerLink="/app/series"
     routerLinkActive="active"
   >
     <mat-icon>tv</mat-icon>
@@ -48,7 +48,7 @@
     <span class="nav-label">Ajuda</span>
   </button>
 
-  <button mat-button class="logout-btn">
+  <button mat-button class="logout-btn" (click)="logout()">
     <mat-icon>logout</mat-icon>
     <span class="nav-label">Sair</span>
   </button>

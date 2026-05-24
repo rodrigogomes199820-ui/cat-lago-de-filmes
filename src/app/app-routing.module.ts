@@ -3,12 +3,22 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { LayoutComponent } from './layout/layout.component';
 import { HomeComponent } from './pages/home/home.component';
+import { LoginComponent } from './pages/login/login.component';
 import { MoviesComponent } from './pages/movies/movies.component';
 import { SeriesComponent } from './pages/series/series.component';
 
 const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
+    redirectTo: 'login'
+  },
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: 'app',
     component: LayoutComponent,
     children: [
       {
@@ -23,12 +33,12 @@ const routes: Routes = [
       {
         path: 'series',
         component: SeriesComponent
-      },
-      {
-        path: '**',
-        redirectTo: ''
       }
     ]
+  },
+  {
+    path: '**',
+    redirectTo: 'login'
   }
 ];
 

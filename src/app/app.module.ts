@@ -16,6 +16,7 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HomeComponent } from './pages/home/home.component';
+import { LoginComponent } from './pages/login/login.component';
 import { MovieListComponent } from './components/movie-list/movie-list.component';
 import { LayoutComponent } from './layout/layout.component';
 import { MoviesComponent } from './pages/movies/movies.component';
@@ -27,6 +28,7 @@ import { SeriesComponent } from './pages/series/series.component';
     NavbarComponent,
     SidebarComponent,
     HomeComponent,
+    LoginComponent,
     MovieListComponent,
     LayoutComponent,
     MoviesComponent,

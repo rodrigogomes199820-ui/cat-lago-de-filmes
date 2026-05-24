@@ -1,6 +1,6 @@
 <section
   class="hero"
-  *ngIf="movies.length > 0"
+  *ngIf="movies.length > 0 && !isSearching"
 >
 
   <img
@@ -40,7 +40,7 @@
           class="hero-button hero-button-secondary"
         >
           <mat-icon>info</mat-icon>
-          Mais informa&ccedil;&otilde;es
+          Mais informações
         </button>
 
       </div>
@@ -51,37 +51,54 @@
 
 </section>
 
-<app-movie-list
-  title="Populares"
-  [movies]="popularMovies">
-</app-movie-list>
+<!-- RESULTADOS DA PESQUISA -->
 
-<app-movie-list
-  title="Mais Assistidos"
-  [movies]="topRatedMovies">
-</app-movie-list>
+<div *ngIf="isSearching">
 
-<app-movie-list
-  title="Com&eacute;dia"
-  [movies]="comedyMovies">
-</app-movie-list>
+  <app-movie-list
+    title="Resultados da Pesquisa"
+    [movies]="popularMovies">
+  </app-movie-list>
 
-<app-movie-list
-  title="Drama"
-  [movies]="dramaMovies">
-</app-movie-list>
+</div>
 
-<app-movie-list
-  title="A&ccedil;&atilde;o"
-  [movies]="actionMovies">
-</app-movie-list>
+<!-- CATÁLOGO NORMAL -->
 
-<app-movie-list
-  title="Fic&ccedil;&atilde;o Cient&iacute;fica"
-  [movies]="scienceMovies">
-</app-movie-list>
+<div *ngIf="!isSearching">
 
-<app-movie-list
-  title="Desenhos"
-  [movies]="animationMovies">
-</app-movie-list>
+  <app-movie-list
+    title="Populares"
+    [movies]="popularMovies">
+  </app-movie-list>
+
+  <app-movie-list
+    title="Mais Assistidos"
+    [movies]="topRatedMovies">
+  </app-movie-list>
+
+  <app-movie-list
+    title="Comédia"
+    [movies]="comedyMovies">
+  </app-movie-list>
+
+  <app-movie-list
+    title="Drama"
+    [movies]="dramaMovies">
+  </app-movie-list>
+
+  <app-movie-list
+    title="Ação"
+    [movies]="actionMovies">
+  </app-movie-list>
+
+  <app-movie-list
+    title="Ficção Científica"
+    [movies]="scienceMovies">
+  </app-movie-list>
+
+  <app-movie-list
+    title="Desenhos"
+    [movies]="animationMovies">
+  </app-movie-list>
+
+</div>

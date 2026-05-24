@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-
 import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -11,9 +11,27 @@ export class MovieService {
 
   private apiUrl = 'https://api.themoviedb.org/3';
 
+  private searchTerm = new BehaviorSubject<string>('');
+
+  searchTerm$ = this.searchTerm.asObservable();
+
   constructor(
     private http: HttpClient
   ) {}
+
+  updateSearch(term: string) {
+
+    this.searchTerm.next(term);
+
+  }
+
+  getMovies() {
+
+    return this.http.get(
+      `${this.apiUrl}/movie/popular?api_key=${this.apiKey}&language=pt-BR`
+    );
+
+  }
 
   getPopularMovies() {
 

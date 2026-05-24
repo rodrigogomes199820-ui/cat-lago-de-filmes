@@ -1,5 +1,7 @@
 <mat-toolbar class="navbar">
 
+  <span class="logo">CATÁLOGO</span>
+
   <span class="spacer"></span>
 
   <mat-form-field appearance="outline" class="search-field">
@@ -9,28 +11,47 @@
     <input
       matInput
       placeholder="Buscar filme"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
     >
 
   </mat-form-field>
 
-
-  <button mat-icon-button>
-    <mat-icon>notifications</mat-icon>
-  </button>
-
-
-  <div class="profile">
-
-    <div class="profile-icon">
-      <mat-icon>person</mat-icon>
-    </div>
-
-    <span class="profile-name">Rodrigo</span>
-
-    <button mat-icon-button>
-      <mat-icon>arrow_drop_down</mat-icon>
+  <div class="notifications" (click)="$event.stopPropagation()">
+    <button
+      mat-icon-button
+      class="notification-button"
+      [class.active]="showNotifications"
+      (click)="toggleNotifications()"
+      aria-label="Notificações"
+    >
+      <mat-icon>notifications</mat-icon>
+      <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
     </button>
 
+    <div class="notification-menu" *ngIf="showNotifications">
+      <div class="notification-menu-header">
+        <span>Notificações</span>
+        <button mat-icon-button class="clear-button" (click)="clearNotifications()" aria-label="Limpar notificações">
+          <mat-icon>clear</mat-icon>
+        </button>
+      </div>
+
+      <div class="notification-item" *ngFor="let notification of notifications">
+        <p class="notification-title">{{ notification.title }}</p>
+        <p class="notification-text">{{ notification.message }}</p>
+        <span class="notification-time">{{ notification.time }}</span>
+      </div>
+
+      <div class="notification-empty" *ngIf="notifications.length === 0">
+        Sem novas notificações.
+      </div>
+    </div>
   </div>
+
+  <button mat-button class="logout-navbar-button" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Sair</span>
+  </button>
 
 </mat-toolbar>

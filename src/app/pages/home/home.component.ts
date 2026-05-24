@@ -26,6 +26,8 @@ export class HomeComponent implements OnInit {
 
   currentIndex = 0;
 
+  isSearching = false;
+
   constructor(
     private movieService: MovieService
   ) {}
@@ -45,6 +47,29 @@ export class HomeComponent implements OnInit {
     this.getScienceMovies();
 
     this.getAnimationMovies();
+
+    this.movieService.searchTerm$
+      .subscribe(term => {
+
+        this.isSearching = term.trim().length > 0;
+
+        if (this.isSearching) {
+
+          this.movieService
+            .searchMovies(term)
+            .subscribe((response: any) => {
+
+              this.popularMovies = response.results;
+
+            });
+
+        } else {
+
+          this.getPopularMovies();
+
+        }
+
+      });
 
   }
 
