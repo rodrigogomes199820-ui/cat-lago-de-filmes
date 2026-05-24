@@ -214,20 +214,9 @@ button[mat-icon-button]:active {
   border: 1px solid rgba(255,255,255,0.08);
 }
 
-.profile-icon mat-icon {
-  color: #ffffff;
-  font-size: 21px;
-  width: 21px;
-  height: 21px;
-}
 
-.profile-name {
-  color: rgba(255,255,255,0.88);
 
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-}
+
 
 :host ::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
   display: none;
@@ -289,18 +278,8 @@ button[mat-icon-button]:active {
     width: auto;
   }
 
-  .profile-name {
-    display: none;
-  }
-
-  .profile {
-    padding: 0;
-  }
-
-  .profile-icon {
-    width: 34px;
-    height: 34px;
-  }
+  
+  
 }
 
 @media (max-width: 480px) {
@@ -309,10 +288,7 @@ button[mat-icon-button]:active {
     padding: 0 10px 0 58px;
   }
 
-  .spacer,
-  .profile button[mat-icon-button] {
-    display: none;
-  }
+  
 
   .search-field {
     max-width: none;
